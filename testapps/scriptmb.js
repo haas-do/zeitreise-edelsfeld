@@ -41,7 +41,7 @@ function updateMap() {
   const timefilter = buildTimeFilter(unixTime);
 
 const layers = [
-  ""
+  "zr_gebaeude"
 ];
 
 layers.forEach(layer => {
@@ -50,8 +50,6 @@ layers.forEach(layer => {
     }
   });
 
-  map.setFilter("zr_Gebaeude3D_nicht_oeffentlich", ["all",timefilter,["match",["get", "klasse"],["DTK25-NDFK","Gebäude für Wirtschaft oder Gewerbe","Wohngebäude","Überdachung","Garage","Nach Quellenlage nicht zu spezifizieren","Umformer","Wehr","Wasserbehälter","Historische Mauer","Kaserne","Tiefgarage","Parkhaus","Staumauer","Kammerschleuse"],true,false]]);
-  map.setFilter("zr_Gebaeude3D_oeffentlich", ["all",timefilter,["match",["get", "klasse"],["DTK25-NDFK","Gebäude für Wirtschaft oder Gewerbe","Wohngebäude","Überdachung","Garage","Nach Quellenlage nicht zu spezifizieren","Umformer","Brücke","Wehr","Wasserbehälter","Historische Mauer","Kaserne","Tiefgarage","Parkhaus","Staumauer","Kammerschleuse"],false,true]]);
 }
 
 //Update des Datums bei Veränderung des Sliders
@@ -139,7 +137,7 @@ const map = new mapboxgl.Map({
         }
     );
       map.addLayer({
-            'id': 'zr_Gebaeude3D_nicht_oeffentlich',
+            'id': 'zr_gebaeude',
             'type': 'fill-extrusion',
             'source': 'zr',
             'source-layer': 'Gebaeudeflaeche',
@@ -149,34 +147,357 @@ const map = new mapboxgl.Map({
             "fill-extrusion-height": [
             "get",
             "hoehe"
-            ],
-            "fill-extrusion-opacity": [
-                "interpolate",
-                ["linear"],
-                ["zoom"],
-                14,
-                0,
-                14.5,
-                0.7
-                ]
-        }
-        });
-
-        
-        map.addLayer({
-            'id': 'zr_Gebaeude3D_oeffentlich',
-            'type': 'fill-extrusion',
-            'source': 'zr',
-            'source-layer': 'Gebaeudeflaeche',
-            "minzoom": 14.5,
-            "paint": {
-            "fill-extrusion-color": "rgb(193,160,161)",
-            "fill-extrusion-height": [
-            "get",
-            "hoehe"
-            ],
-            "fill-extrusion-opacity": 0.7
+            ]
         }
         });
     updateMap();
 });
+
+// ============================================================
+// PERFORMANCE-BENCHMARK
+// ============================================================
+
+window.perf = {
+
+    // --------------------------------------------------------
+    // Hilfsfunktion: Warten bis Mapbox/MapLibre vollständig idle ist
+    // --------------------------------------------------------
+
+    waitForIdle() {
+        return new Promise(resolve => {
+
+            // Falls Mapbox/MapLibre bereits idle ist, trotzdem
+            // einen neuen Renderzyklus abwarten.
+            map.once("idle", () => {
+                resolve();
+            });
+
+            map.triggerRepaint();
+        });
+    },
+
+
+    // --------------------------------------------------------
+    // Hilfsfunktion: Mittelwert
+    // --------------------------------------------------------
+
+    average(values) {
+
+        return values.reduce(
+            (sum, value) => sum + value,
+            0
+        ) / values.length;
+
+    },
+
+
+    // --------------------------------------------------------
+    // Hilfsfunktion: Median
+    // --------------------------------------------------------
+
+    median(values) {
+
+        const sorted = [...values].sort(
+            (a, b) => a - b
+        );
+
+        const middle = Math.floor(sorted.length / 2);
+
+        if (sorted.length % 2 === 0) {
+
+            return (
+                sorted[middle - 1] +
+                sorted[middle]
+            ) / 2;
+
+        }
+
+        return sorted[middle];
+
+    },
+
+
+    // --------------------------------------------------------
+    // Ausgabe
+    // --------------------------------------------------------
+
+    printResults(name, values) {
+
+        console.log("");
+        console.log("======================================");
+        console.log(name);
+        console.log("======================================");
+
+        values.forEach((value, index) => {
+
+            console.log(
+                `Messung ${index + 1}: ${value.toFixed(3)} ms`
+            );
+
+        });
+
+        console.log("--------------------------------------");
+
+        console.log(
+            `Minimum:  ${Math.min(...values).toFixed(3)} ms`
+        );
+
+        console.log(
+            `Maximum:  ${Math.max(...values).toFixed(3)} ms`
+        );
+
+        console.log(
+            `Mittelwert: ${this.average(values).toFixed(3)} ms`
+        );
+
+        console.log(
+            `Median:     ${this.median(values).toFixed(3)} ms`
+        );
+
+        console.log("======================================");
+        console.log("");
+
+    },
+
+
+    // ========================================================
+    // ZOOM
+    // ========================================================
+
+    async zoom(from, to, repetitions = 10) {
+
+        const results = [];
+
+        console.log("");
+        console.log(
+            `ZOOM-BENCHMARK: ${from} → ${to}`
+        );
+        console.log(
+            `${repetitions} Messungen werden durchgeführt.`
+        );
+        console.log("");
+
+        // Ausgangszustand herstellen
+        map.jumpTo({
+            zoom: from
+        });
+
+        await this.waitForIdle();
+
+        for (let i = 0; i < repetitions; i++) {
+
+            console.log(
+                `Messung ${i + 1}/${repetitions}`
+            );
+
+            // Sicherstellen, dass Ausgangszustand vollständig
+            // geladen ist.
+            map.jumpTo({
+                zoom: from
+            });
+
+            await this.waitForIdle();
+
+            // Startzeit
+            const start = performance.now();
+
+            // Zielzoom ohne künstliche Animationsdauer
+            map.jumpTo({
+                zoom: to
+            });
+
+            // Warten bis Mapbox/MapLibre vollständig fertig ist
+            await this.waitForIdle();
+
+            const end = performance.now();
+
+            const duration = end - start;
+
+            results.push(duration);
+
+            console.log(
+                `→ ${duration.toFixed(3)} ms`
+            );
+
+        }
+
+        this.printResults(
+            `ZOOM ${from} → ${to}`,
+            results
+        );
+
+        return results;
+    },
+
+
+    // ========================================================
+    // DATUM
+    // ========================================================
+
+    async time(fromUnix, toUnix, repetitions = 10) {
+
+        const results = [];
+
+        console.log("");
+        console.log(
+            `ZEIT-BENCHMARK: ${new Date(fromUnix).toLocaleDateString("de-DE")} → ${new Date(toUnix).toLocaleDateString("de-DE")}`
+        );
+
+        console.log(
+            `${repetitions} Messungen werden durchgeführt.`
+        );
+
+        console.log("");
+
+        for (let i = 0; i < repetitions; i++) {
+
+            console.log(
+                `Messung ${i + 1}/${repetitions}`
+            );
+
+            // ------------------------------------------------
+            // Ausgangszustand herstellen
+            // ------------------------------------------------
+
+            currentDate = new Date(fromUnix);
+
+            slider.value = fromUnix;
+
+            updateLabel();
+            updateMap();
+
+            await this.waitForIdle();
+
+
+            // ------------------------------------------------
+            // Messung starten
+            // ------------------------------------------------
+
+            const start = performance.now();
+
+
+            // Zielzeit setzen
+            currentDate = new Date(toUnix);
+
+            slider.value = toUnix;
+
+            updateLabel();
+            updateMap();
+
+
+            // ------------------------------------------------
+            // Warten bis Mapbox/MapLibre fertig ist
+            // ------------------------------------------------
+
+            await this.waitForIdle();
+
+
+            const end = performance.now();
+
+            const duration = end - start;
+
+            results.push(duration);
+
+            console.log(
+                `→ ${duration.toFixed(3)} ms`
+            );
+
+        }
+
+        this.printResults(
+            `ZEIT ${new Date(fromUnix).getFullYear()} → ${new Date(toUnix).getFullYear()}`,
+            results
+        );
+
+        return results;
+    },
+
+
+    // ========================================================
+    // PITCH / NEIGUNG
+    // ========================================================
+
+    async pitch(from, to, repetitions = 10) {
+
+        const results = [];
+
+        console.log("");
+        console.log(
+            `PITCH-BENCHMARK: ${from}° → ${to}°`
+        );
+
+        console.log(
+            `${repetitions} Messungen werden durchgeführt.`
+        );
+
+        console.log("");
+
+
+        // Ausgangszustand
+        map.jumpTo({
+            pitch: from
+        });
+
+        await this.waitForIdle();
+
+
+        for (let i = 0; i < repetitions; i++) {
+
+            console.log(
+                `Messung ${i + 1}/${repetitions}`
+            );
+
+
+            // ------------------------------------------------
+            // Ausgangszustand herstellen
+            // ------------------------------------------------
+
+            map.jumpTo({
+                pitch: from
+            });
+
+            await this.waitForIdle();
+
+
+            // ------------------------------------------------
+            // Messung starten
+            // ------------------------------------------------
+
+            const start = performance.now();
+
+
+            // Zielneigung
+            map.jumpTo({
+                pitch: to
+            });
+
+
+            // ------------------------------------------------
+            // Warten bis vollständig gerendert
+            // ------------------------------------------------
+
+            await this.waitForIdle();
+
+
+            const end = performance.now();
+
+            const duration = end - start;
+
+            results.push(duration);
+
+            console.log(
+                `→ ${duration.toFixed(3)} ms`
+            );
+
+        }
+
+
+        this.printResults(
+            `PITCH ${from}° → ${to}°`,
+            results
+        );
+
+        return results;
+    }
+
+};

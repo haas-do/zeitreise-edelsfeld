@@ -59,7 +59,7 @@ document.querySelectorAll("#time-control button").forEach(btn => {
 updateLabel();
 
 const provider = new Cesium.UrlTemplateImageryProvider({
-    url: 'https://wmtsod1.bayernwolke.de/wmts/by_webkarte_grau/smerc/{z}/{x}/{y}',
+    url: 'https://wmtsod1.bayernwolke.de/wmts/by_webkarte/smerc/{z}/{x}/{y}',
     minimumLevel: 0,
     maximumLevel: 19,
     credit: 'Bayerische Vermessungsverwaltung - www.geodaten.bayern.de (Daten verändert)'
@@ -74,8 +74,7 @@ const provider = new Cesium.UrlTemplateImageryProvider({
 
   //Dein lokales Tileset
   const tileset = new Cesium.Cesium3DTileset({
-    url: "https://haas-do.github.io/zeitreise-edelsfeld/data/3dtiles-11-3857/tileset.json",
-    color:'red'
+    url: "https://haas-do.github.io/zeitreise-edelsfeld/data/3dtiles-11-3857/tileset.json"
   });
 
   viewer.scene.primitives.add(tileset);
@@ -91,6 +90,8 @@ const provider = new Cesium.UrlTemplateImageryProvider({
     },
     duration: 0
   });
+
+
 
 //==================== 
 //Zeitlogik
@@ -125,12 +126,469 @@ const provider = new Cesium.UrlTemplateImageryProvider({
         });
     };
 
-    const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
-    handler.setInputAction(function(click){
-        const feature = viewer.scene.pick(click.position);
-        console.log(feature);
-        if(Cesium.defined(feature)){
-            console.log(feature.getProperty);
+// ============================================================
+// CESIUM PERFORMANCE BENCHMARK
+// ============================================================
+
+window.perf = {
+
+    // --------------------------------------------------------
+    // FESTE KAMERAPOSITION
+    // --------------------------------------------------------
+
+    longitude: 11.69573,
+    latitude: 49.57710,
+
+    heading: 0,
+    roll: 0,
+
+
+    // --------------------------------------------------------
+    // Warten auf nächsten vollständig gerenderten Frame
+    // --------------------------------------------------------
+
+    waitForRender() {
+
+        return new Promise(resolve => {
+
+            const removeListener =
+                viewer.scene.postRender.addEventListener(() => {
+
+                    removeListener();
+
+                    resolve();
+                });
+
+            viewer.scene.requestRender();
+        });
+    },
+
+
+    // --------------------------------------------------------
+    // Kamera setzen
+    // --------------------------------------------------------
+
+    setCamera(height, pitch) {
+
+        viewer.camera.setView({
+
+            destination:
+                Cesium.Cartesian3.fromDegrees(
+                    this.longitude,
+                    this.latitude,
+                    height
+                ),
+
+            orientation: {
+
+                heading:
+                    Cesium.Math.toRadians(this.heading),
+
+                pitch:
+                    Cesium.Math.toRadians(pitch),
+
+                roll:
+                    Cesium.Math.toRadians(this.roll)
+            }
+        });
+    },
+
+
+    // --------------------------------------------------------
+    // Mehrere Renderzyklen abwarten
+    // --------------------------------------------------------
+
+    async waitForStableRender(frames = 2) {
+
+        for (let i = 0; i < frames; i++) {
+            await this.waitForRender();
         }
 
-    }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+    },
+
+
+    // --------------------------------------------------------
+    // Statistik
+    // --------------------------------------------------------
+
+    average(values) {
+
+        return values.reduce(
+            (sum, value) => sum + value,
+            0
+        ) / values.length;
+
+    },
+
+
+    median(values) {
+
+        const sorted =
+            [...values].sort(
+                (a, b) => a - b
+            );
+
+        const middle =
+            Math.floor(sorted.length / 2);
+
+        if (sorted.length % 2 === 0) {
+
+            return (
+                sorted[middle - 1] +
+                sorted[middle]
+            ) / 2;
+
+        }
+
+        return sorted[middle];
+
+    },
+
+
+    printResults(name, values) {
+
+        console.log("");
+        console.log("======================================");
+        console.log(name);
+        console.log("======================================");
+
+        values.forEach((value, index) => {
+
+            console.log(
+                `Messung ${index + 1}: ${value.toFixed(3)} ms`
+            );
+
+        });
+
+        console.log("--------------------------------------");
+
+        console.log(
+            `Minimum:   ${Math.min(...values).toFixed(3)} ms`
+        );
+
+        console.log(
+            `Maximum:   ${Math.max(...values).toFixed(3)} ms`
+        );
+
+        console.log(
+            `Mittelwert: ${this.average(values).toFixed(3)} ms`
+        );
+
+        console.log(
+            `Median:     ${this.median(values).toFixed(3)} ms`
+        );
+
+        console.log("======================================");
+        console.log("");
+
+    },
+
+
+    // ========================================================
+    // ZOOM / KAMERAHÖHE
+    // ========================================================
+
+    async zoom(fromHeight, toHeight, repetitions = 10) {
+
+        const results = [];
+
+        console.log("");
+        console.log(
+            `CESIUM KAMERA: ${fromHeight} m → ${toHeight} m`
+        );
+
+        console.log(
+            `${repetitions} Messungen`
+        );
+
+        console.log("");
+
+
+        for (let i = 0; i < repetitions; i++) {
+
+            console.log(
+                `Messung ${i + 1}/${repetitions}`
+            );
+
+
+            // ------------------------------------------------
+            // Ausgangszustand herstellen
+            // ------------------------------------------------
+
+            this.setCamera(
+                fromHeight,
+                -90
+            );
+
+            await this.waitForStableRender(3);
+
+
+            // ------------------------------------------------
+            // Messung starten
+            // ------------------------------------------------
+
+            const start =
+                performance.now();
+
+
+            // ------------------------------------------------
+            // Zielposition
+            // ------------------------------------------------
+
+            this.setCamera(
+                toHeight,
+                -90
+            );
+
+
+            // ------------------------------------------------
+            // Warten bis gerendert
+            // ------------------------------------------------
+
+            await this.waitForStableRender(3);
+
+
+            const end =
+                performance.now();
+
+
+            const duration =
+                end - start;
+
+
+            results.push(duration);
+
+
+            console.log(
+                `→ ${duration.toFixed(3)} ms`
+            );
+
+        }
+
+
+        this.printResults(
+            `CESIUM ${fromHeight} m → ${toHeight} m`,
+            results
+        );
+
+
+        return results;
+    },
+
+
+    // ========================================================
+    // DATUM
+    // ========================================================
+
+    async time(
+        fromUnix,
+        toUnix,
+        repetitions = 10
+    ) {
+
+        const results = [];
+
+
+        console.log("");
+        console.log(
+            `CESIUM ZEIT: ` +
+            `${new Date(fromUnix).toLocaleDateString("de-DE")}` +
+            ` → ` +
+            `${new Date(toUnix).toLocaleDateString("de-DE")}`
+        );
+
+        console.log(
+            `${repetitions} Messungen`
+        );
+
+        console.log("");
+
+
+        for (let i = 0; i < repetitions; i++) {
+
+            console.log(
+                `Messung ${i + 1}/${repetitions}`
+            );
+
+
+            // ------------------------------------------------
+            // Ausgangsdatum
+            // ------------------------------------------------
+
+            currentDate =
+                new Date(fromUnix);
+
+            myslider.value =
+                fromUnix;
+
+            updateLabel();
+
+            updateVisibility();
+
+
+            await this.waitForStableRender(3);
+
+
+            // ------------------------------------------------
+            // Messung starten
+            // ------------------------------------------------
+
+            const start =
+                performance.now();
+
+
+            // ------------------------------------------------
+            // Zieldatum
+            // ------------------------------------------------
+
+            currentDate =
+                new Date(toUnix);
+
+            myslider.value =
+                toUnix;
+
+            updateLabel();
+
+            updateVisibility();
+
+
+            // ------------------------------------------------
+            // Rendering abwarten
+            // ------------------------------------------------
+
+            await this.waitForStableRender(3);
+
+
+            const end =
+                performance.now();
+
+
+            const duration =
+                end - start;
+
+
+            results.push(duration);
+
+
+            console.log(
+                `→ ${duration.toFixed(3)} ms`
+            );
+
+        }
+
+
+        this.printResults(
+            `CESIUM ZEIT ` +
+            `${new Date(fromUnix).getFullYear()} → ` +
+            `${new Date(toUnix).getFullYear()}`,
+            results
+        );
+
+
+        return results;
+    },
+
+
+    // ========================================================
+    // NEIGUNG / PITCH
+    // ========================================================
+
+    async pitch(
+        fromPitch,
+        toPitch,
+        repetitions = 10
+    ) {
+
+        const results = [];
+
+
+        console.log("");
+        console.log(
+            `CESIUM PITCH: ${fromPitch}° → ${toPitch}°`
+        );
+
+        console.log(
+            `${repetitions} Messungen`
+        );
+
+        console.log("");
+
+
+        // Aktuelle Höhe übernehmen
+        const currentHeight =
+            viewer.camera.positionCartographic.height;
+
+
+        for (let i = 0; i < repetitions; i++) {
+
+            console.log(
+                `Messung ${i + 1}/${repetitions}`
+            );
+
+
+            // ------------------------------------------------
+            // Ausgangszustand
+            // ------------------------------------------------
+
+            this.setCamera(
+                currentHeight,
+                fromPitch
+            );
+
+
+            await this.waitForStableRender(3);
+
+
+            // ------------------------------------------------
+            // Messung starten
+            // ------------------------------------------------
+
+            const start =
+                performance.now();
+
+
+            // ------------------------------------------------
+            // Zielpitch
+            // ------------------------------------------------
+
+            this.setCamera(
+                currentHeight,
+                toPitch
+            );
+
+
+            // ------------------------------------------------
+            // Rendering abwarten
+            // ------------------------------------------------
+
+            await this.waitForStableRender(3);
+
+
+            const end =
+                performance.now();
+
+
+            const duration =
+                end - start;
+
+
+            results.push(duration);
+
+
+            console.log(
+                `→ ${duration.toFixed(3)} ms`
+            );
+
+        }
+
+
+        this.printResults(
+            `CESIUM PITCH ${fromPitch}° → ${toPitch}°`,
+            results
+        );
+
+
+        return results;
+    }
+
+};
