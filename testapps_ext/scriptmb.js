@@ -157,126 +157,126 @@ const map = new mapboxgl.Map({
 // INITIAL LOAD BENCHMARK
 // ============================================================
 
-// window.addEventListener("load", () => {
+window.addEventListener("load", () => {
 
-//     const KEY = "initialLoadBenchmark";
+    const KEY = "initialLoadBenchmark";
 
-//     // --------------------------------------------------------
-//     // Bisherige Ergebnisse aus localStorage laden
-//     // --------------------------------------------------------
+    // --------------------------------------------------------
+    // Bisherige Ergebnisse aus localStorage laden
+    // --------------------------------------------------------
 
-//     let results = JSON.parse(
-//         localStorage.getItem(KEY) || "[]"
-//     );
-
-
-//     // --------------------------------------------------------
-//     // Warten bis Mapbox/MapLibre vollständig idle ist
-//     // --------------------------------------------------------
-
-//     map.once("idle", () => {
-
-//         const duration = performance.now();
-
-//         results.push(duration);
-
-//         localStorage.setItem(
-//             KEY,
-//             JSON.stringify(results)
-//         );
+    let results = JSON.parse(
+        localStorage.getItem(KEY) || "[]"
+    );
 
 
-//         console.log("");
-//         console.log("======================================");
-//         console.log("INITIAL LOAD BENCHMARK");
-//         console.log("======================================");
+    // --------------------------------------------------------
+    // Warten bis Mapbox/MapLibre vollständig idle ist
+    // --------------------------------------------------------
 
-//         console.log(
-//             `Messung ${results.length}/10: ${duration.toFixed(3)} ms`
-//         );
+    map.once("idle", () => {
 
+        const duration = performance.now();
 
-//         // ----------------------------------------------------
-//         // Wenn 10 Messungen erreicht:
-//         // Ergebnisse ausgeben
-//         // ----------------------------------------------------
+        results.push(duration);
 
-//         if (results.length >= 10) {
-
-//             console.log("");
-//             console.log("--------------------------------------");
-
-//             results.forEach((value, index) => {
-
-//                 console.log(
-//                     `Messung ${index + 1}: ${value.toFixed(3)} ms`
-//                 );
-
-//             });
+        localStorage.setItem(
+            KEY,
+            JSON.stringify(results)
+        );
 
 
-//             const sum = results.reduce(
-//                 (a, b) => a + b,
-//                 0
-//             );
+        console.log("");
+        console.log("======================================");
+        console.log("INITIAL LOAD BENCHMARK");
+        console.log("======================================");
 
-//             const average =
-//                 sum / results.length;
-
-
-//             const sorted = [...results].sort(
-//                 (a, b) => a - b
-//             );
-
-//             const median =
-//                 (
-//                     sorted[4] +
-//                     sorted[5]
-//                 ) / 2;
+        console.log(
+            `Messung ${results.length}/10: ${duration.toFixed(3)} ms`
+        );
 
 
-//             console.log("--------------------------------------");
+        // ----------------------------------------------------
+        // Wenn 10 Messungen erreicht:
+        // Ergebnisse ausgeben
+        // ----------------------------------------------------
 
-//             console.log(
-//                 `Minimum:   ${Math.min(...results).toFixed(3)} ms`
-//             );
+        if (results.length >= 10) {
 
-//             console.log(
-//                 `Maximum:   ${Math.max(...results).toFixed(3)} ms`
-//             );
+            console.log("");
+            console.log("--------------------------------------");
 
-//             console.log(
-//                 `Mittelwert: ${average.toFixed(3)} ms`
-//             );
+            results.forEach((value, index) => {
 
-//             console.log(
-//                 `Median:     ${median.toFixed(3)} ms`
-//             );
+                console.log(
+                    `Messung ${index + 1}: ${value.toFixed(3)} ms`
+                );
 
-//             console.log("======================================");
+            });
 
 
-//             // Benchmark abgeschlossen
-//             localStorage.removeItem(KEY);
+            const sum = results.reduce(
+                (a, b) => a + b,
+                0
+            );
 
-//         } else {
+            const average =
+                sum / results.length;
 
-//             // ------------------------------------------------
-//             // Nächsten Test automatisch starten
-//             // ------------------------------------------------
 
-//             console.log(
-//                 "Nächste Initial-Load-Messung wird gestartet..."
-//             );
+            const sorted = [...results].sort(
+                (a, b) => a - b
+            );
 
-//             setTimeout(() => {
+            const median =
+                (
+                    sorted[4] +
+                    sorted[5]
+                ) / 2;
 
-//                 location.reload();
 
-//             }, 1000);
+            console.log("--------------------------------------");
 
-//         }
+            console.log(
+                `Minimum:   ${Math.min(...results).toFixed(3)} ms`
+            );
 
-//     });
+            console.log(
+                `Maximum:   ${Math.max(...results).toFixed(3)} ms`
+            );
 
-// });
+            console.log(
+                `Mittelwert: ${average.toFixed(3)} ms`
+            );
+
+            console.log(
+                `Median:     ${median.toFixed(3)} ms`
+            );
+
+            console.log("======================================");
+
+
+            // Benchmark abgeschlossen
+            localStorage.removeItem(KEY);
+
+        } else {
+
+            // ------------------------------------------------
+            // Nächsten Test automatisch starten
+            // ------------------------------------------------
+
+            console.log(
+                "Nächste Initial-Load-Messung wird gestartet..."
+            );
+
+            setTimeout(() => {
+
+                location.reload();
+
+            }, 1000);
+
+        }
+
+    });
+
+});
