@@ -192,7 +192,7 @@ window.addEventListener("load", () => {
         console.log("======================================");
 
         console.log(
-            `Messung ${results.length}/10: ${duration.toFixed(3)} ms`
+            `Messung ${results.length}/30: ${duration.toFixed(3)} ms`
         );
 
 
@@ -230,8 +230,8 @@ window.addEventListener("load", () => {
 
             const median =
                 (
-                    sorted[4] +
-                    sorted[5]
+                    sorted[14] +
+                    sorted[15]
                 ) / 2;
 
 
