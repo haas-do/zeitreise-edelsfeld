@@ -269,8 +269,8 @@ const provider = new Cesium.UrlTemplateImageryProvider({
 
                 const median =
                     (
-                        sorted[4] +
-                        sorted[5]
+                        sorted[14] +
+                        sorted[15]
                     ) / 2;
 
 
