@@ -192,16 +192,16 @@ window.addEventListener("load", () => {
         console.log("======================================");
 
         console.log(
-            `Messung ${results.length}/10: ${duration.toFixed(3)} ms`
+            `Messung ${results.length}/30: ${duration.toFixed(3)} ms`
         );
 
 
         // ----------------------------------------------------
-        // Wenn 10 Messungen erreicht:
+        // Wenn 30 Messungen erreicht:
         // Ergebnisse ausgeben
         // ----------------------------------------------------
 
-        if (results.length >= 10) {
+        if (results.length >= 30) {
 
             console.log("");
             console.log("--------------------------------------");

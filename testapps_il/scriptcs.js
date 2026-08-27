@@ -100,7 +100,7 @@ const provider = new Cesium.UrlTemplateImageryProvider({
   });
 
 // ============================================================
-// CESIUM INITIAL LOAD BENCHMARK – 10 MESSUNGEN
+// CESIUM INITIAL LOAD BENCHMARK – 30 MESSUNGEN
 // ============================================================
 
 (function () {
@@ -220,16 +220,16 @@ const provider = new Cesium.UrlTemplateImageryProvider({
             );
 
             console.log(
-                `Messung ${results.length}/10: ` +
+                `Messung ${results.length}/30: ` +
                 `${duration.toFixed(3)} ms`
             );
 
 
             // ------------------------------------------------
-            // NACH 10 MESSUNGEN
+            // NACH 30 MESSUNGEN
             // ------------------------------------------------
 
-            if (results.length >= 10) {
+            if (results.length >= 30) {
 
                 console.log("");
                 console.log(
