@@ -76,10 +76,6 @@ const provider = new Cesium.UrlTemplateImageryProvider({
     timeline: false
   });
 
-  //   url: "",
-  //   url: "https://haas-do.github.io/zeitreise-edelsfeld/data/3dtiles-hintergrund/hintergrund2/tileset.json",
-  //   url: "https://haas-do.github.io/zeitreise-edelsfeld/data/3dtiles-hintergrund/vegetationsflaeche/tileset.json",
-  //   url: "https://haas-do.github.io/zeitreise-edelsfeld/data/3dtiles-hintergrund/verkehrslinie/tileset.json",
 
   const tilesets = [
     new Cesium.Cesium3DTileset({
@@ -99,15 +95,11 @@ const provider = new Cesium.UrlTemplateImageryProvider({
     }),
 
     new Cesium.Cesium3DTileset({
-        url: "https://haas-do.github.io/zeitreise-edelsfeld/data/3dtiles-hintergrund/hintergrund/tileset.json"
+        url: "https://haas-do.github.io/zeitreise-edelsfeld/data/3dtiles-hintergrund/verkehrsflaeche/tileset.json"
     }),
 
     new Cesium.Cesium3DTileset({
-        url: "https://haas-do.github.io/zeitreise-edelsfeld/data/3dtiles-hintergrund/hintergrund2/tileset.json"
-    }),
-
-        new Cesium.Cesium3DTileset({
-        url: "https://haas-do.github.io/zeitreise-edelsfeld/data/3dtiles-hintergrund/verkehrslinie/tileset.json"
+        url: "https://haas-do.github.io/zeitreise-edelsfeld/data/3dtiles-hintergrund/hintergrund/tileset.json"
     })
   ];
 
@@ -129,7 +121,18 @@ const provider = new Cesium.UrlTemplateImageryProvider({
                 ["${klasse} === 'Siedlung'", "color('rgb(240, 230, 239)')"],
                 ["${klasse} === 'Industrie- und Gewerbefläche'", "color('rgb(221,218,226)')"],
                 ["${klasse} === 'Nadelholz'", "color('rgb(154,182,109)')"],
+                ["${klasse} === 'Laubholz'", "color('rgb(154,182,109)')"],
+                ["${klasse} === 'Laub- und Nadelholz'", "color('rgb(154,182,109)')"],
+                ["${klasse} === 'Wald'", "color('rgb(154,182,109)')"],
                 ["${klasse} === 'Grünland'", "color('rgb(244, 250, 229)')"],
+                ["${klasse} === 'Strasse'", "color('rgb(56, 56, 55)')"],
+                ["${klasse} === 'Kreisstrasse'", "color('rgb(56, 56, 55)')"],
+                ["${klasse} === 'Wirtschaftsweg'", "color('rgb(56, 56, 55)')"],
+                ["${klasse} === 'Hauptwirtschaftsweg'", "color('rgb(56, 56, 55)')"],
+                ["${klasse} === 'Rad- und Fußweg'", "color('rgb(56, 56, 55)')"],
+                ["${klasse} === 'Fußweg'", "color('rgb(56, 56, 55)')"],
+                ["${klasse} === 'hintergrund1'", "color('rgb(25, 253, 243)')"],
+                ["${klasse} === 'hintergrund2'", "color('rgba(240, 240, 240, 0.5')"]
             ]
         }
     });
