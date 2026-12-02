@@ -1,70 +1,410 @@
-<h1>Impressum</h1>
-
-<p>Dominik Haas<br />
-92265 Edelsfeld</p>
-
-<h2>Kontakt</h2>
-<p>E-Mail: haas.dominik.edelsfeld@gmail.com</p>
-
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="icon" href="https://haas-do.github.io/zeitreise-edelsfeld/images/favicon.ico" type="image/x-icon">
 
 
-<h1>Datenschutzerklärung</h1>
-<h2>Allgemeine Hinweise und Pflichtinformationen</h2>
+    <meta name="theme-color" content="#F5F0E6">
 
-<h2>Aufruf der Website und Hosting über GitHub Pages</h2>
+    <title>Datenschutzerklärung</title>
 
-<p>Diese Website wird extern gehostet. Unser Hoster erhebt in sog. Logfiles folgende personenbezogenen Daten, die Ihr Browser übermittelt:
-IP-Adresse, die Adresse der vorher besuchten Website (Referer Anfrage-Header), Datum und
-Uhrzeit der Anfrage, Zeitzonendifferenz zur Greenwich Mean Time, Inhalt der Anforderung, HTTP
-Statuscode, übertragene Datenmenge, Website, von der die Anforderung kommt und
-Informationen zu Browser und Betriebssystem.
-Das ist erforderlich, um unsere Website anzuzeigen und die Stabilität und Sicherheit zu
-gewährleisten. Dies entspricht unserem berechtigten Interesse im Sinne des Art. 6 Abs. 1 S. 1 lit. f DSGVO.</p>
+    <style>
+        :root {
+            --background: #F5F0E6;
+            --surface: #FFFCF6;
+            --surface-footer: #E9DFD0;
 
-<p>Es erfolgt kein Tracking und wir haben auf diese Daten keinen direkten Zugriff.
-Wir setzen für die Zurverfügungstellung unserer Website folgenden Hoster ein:<br />
-GitHub Inc.<br />
-88 Colin P Kelly Jr St<br />
-San Francisco, CA 94107<br />
-United States</p>
+            --text-primary: #49382A;
+            --text-secondary: #766653;
 
-<p>Dieser ist Empfänger Ihrer personenbezogenen Daten. Dies entspricht unserem berechtigten
-Interesse im Sinne des Art. 6 Abs. 1 S. 1 lit. f DSGVO, selbst keinen Server in unseren
-Räumlichkeiten vorhalten zu müssen. Serverstandort ist USA.</p>
+            --accent: #A17B52;
+            --accent-dark: #795B42;
 
-<p>Weitere Informationen zu Widerspruchs- und Beseitigungsmöglichkeiten gegenüber GitHub
-finden Sie unter: 
-<a href="https://docs.github.com/de/site-policy/privacy-policies">
-https://docs.github.com/de/site-policy/privacy-policies</a> </p>
+            --border: #D8C8B3;
+        }
 
-<p>Sie haben das Recht der Verarbeitung zu widersprechen. Ob der Widerspruch erfolgreich ist, ist im
-Rahmen einer Interessenabwägung zu ermitteln.
-Die Daten werden gelöscht, sobald der Zweck der Verarbeitung entfällt.
-Die Verarbeitung der unter diesem Abschnitt angegebenen Daten ist weder gesetzlich noch
-vertraglich vorgeschrieben. Die Funktionsfähigkeit der Website ist ohne die Verarbeitung nicht
-gewährleistet.</p>
+        * {
+            box-sizing: border-box;
+        }
 
-<p>GitHub hat Compliance-Maßnahmen für internationale Datenübermittlungen umgesetzt. Diese
-gelten für alle weltweiten Aktivitäten, bei denen GitHub personenbezogene Daten von natürlichen
-Personen in der EU verarbeitet. Diese Maßnahmen basieren auf den EU-Standardvertragsklauseln
-(SCCs). Weitere Informationen finden Sie unter: 
-<a href="https://docs.github.com/de/site-policy/privacy-policies">
-https://docs.github.com/de/site-policy/privacy-policies</a> </p>
+        html {
+            scroll-behavior: smooth;
+        }
 
-<h2>Cookies und ähnliche Technologien</h2>
-<p>Diese Website verwendet nach dem derzeit vorgesehenen Stand keine nicht erforderlichen Cookies und keine eigenen Analyse- oder Werbetracking-Dienste.</p>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100svh;
 
-<p>Technisch notwendige Speichermechanismen können eingesetzt werden, soweit sie für die Bereitstellung einer ausdrücklich gewünschten Funktion erforderlich sind. Soweit eine Einwilligung erforderlich ist, wird diese vor der entsprechenden Verarbeitung eingeholt.</p>
+            background: var(--background);
+            color: var(--text-primary);
 
-<h2>Externe Inhalte, Bibliotheken und Kartendienste</h2>
-<p>Diese Website bindet externe Bibliotheken, Karten- oder Datendienste ein. Beim Abruf solcher Ressourcen kann Ihre IP-Adresse an den jeweiligen Anbieter übertragen werden.</p>
+            font-family: Arial, Helvetica, sans-serif;
+        }
 
-<p>Zu diesen Bibliotheken zählen MapLibre GL JS, Mapbox GL JS, Cesium JS sowie Erweiterungen dieser. Zur Einbindung werden Dienste verschiedener Anbieter verwendet, dazu gehören:<br />
-UNPKG: <a href="https://www.unpkg.com">www.unpkg.com</a>
-Cesium: <a href="https://www.cesium.com">www.cesium.com</a>
-Mapbox: <a href="https://www.api.mapbox.com">www.api.mapbox.com</a>
-</p>
+        /* Gesamter Seitenaufbau */
+
+        .page {
+            min-height: 100vh;
+            min-height: 100svh;
+
+            display: flex;
+            flex-direction: column;
+
+            padding: clamp(20px, 3.5vh, 42px)
+                     clamp(20px, 5vw, 80px)
+                     0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        /* Einleitung */
+
+        .intro {
+            margin-bottom: clamp(22px, 3.5vh, 40px);
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+
+            color: var(--accent-dark);
+
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.19em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2.5rem, 5vw, 4.4rem);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -0.035em;
+        }
+
+        .description {
+            max-width: 690px;
+
+            margin: 16px 0 0;
+
+            color: var(--text-secondary);
+
+            font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+            line-height: 1.65;
+        }
 
 
+        /* Fußzeile */
 
-<p>Quelle: <a href="https://www.e-recht24.de">https://www.e-recht24.de</a></p>
+        footer {
+            position: sticky;
+			bottom: 0;
+			left:   0;
+			right:  0;
+	
+			margin-top: auto;
+			display: flex;
+
+            background: var(--surface-footer);
+
+            border-top: 1px solid var(--border);
+
+            margin-left: calc(clamp(20px, 5vw, 80px) * -1);
+            margin-right: calc(clamp(20px, 5vw, 80px) * -1);
+
+            padding: 17px clamp(20px, 5vw, 80px);
+        }
+
+        .footer-content {
+            max-width: 1180px;
+            margin: 0 auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: var(--text-primary);
+
+            font-size: 0.8rem;
+            text-decoration: none;
+
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-dark);
+            text-decoration: underline;
+        }
+
+        /* Kleinere Bildschirme */
+
+        @media (max-width: 700px) {
+            .page {
+                padding-top: 30px;
+            }
+
+            .intro {
+                margin-bottom: 25px;
+            }
+
+            h1 {
+                font-size: clamp(2.4rem, 9vw, 3.5rem);
+            }
+
+            .maps {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .card-title {
+                font-size: 1.6rem;
+            }
+
+            footer {
+                margin-top: 35px;
+            }
+        }
+
+        /* Smartphones */
+
+        @media (max-width: 480px) {
+            .page {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .footer-links {
+                gap: 20px;
+            }
+
+            footer {
+                margin-left: -16px;
+                margin-right: -16px;
+                padding: 17px 16px;
+            }
+        }
+
+        /* Kompakte PC-Bildschirme */
+
+        @media (min-width: 701px) and (max-height: 800px) {
+            .page {
+                padding-top: 22px;
+            }
+
+            .intro {
+                margin-bottom: 22px;
+            }
+
+            h1 {
+                font-size: clamp(2.5rem, 4.5vw, 3.7rem);
+            }
+
+            .description {
+                margin-top: 10px;
+                line-height: 1.5;
+            }
+
+            .card-content {
+                padding: 12px 17px;
+            }
+
+            footer {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+        }
+
+        /* Touch-Geräte */
+
+        @media (hover: none) {
+            .image-overlay {
+                background: linear-gradient(
+                    transparent 55%,
+                    rgba(40, 29, 20, 0.55)
+                );
+            }
+
+            .map-card:hover {
+                transform: none;
+                box-shadow: none;
+            }
+
+            .map-card:hover img {
+                transform: none;
+            }
+        }
+
+        /* Reduzierte Animationen */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <main class="container">
+	
+	<h1>Impressum</h1>
+
+	<p>Verantwortlich für den eigenen Inhalt dieser Webseite ist:</p>
+
+	<p>Dominik Haas<br />
+	92265 Edelsfeld</p>
+
+	<h2>Kontakt</h2>
+	<p>E-Mail: haas.dominik.edelsfeld@gmail.com</p>
+
+	<p>Vollständiges Impressum auf Anfrage</p>
+
+
+	<h1>Allgemeine Hinweise und Pflichtinformationen</h1>
+
+
+	<h2>Haftung über Inhalte</h2>
+
+	<p>Als Diensteanbieter sind wir gemäß den allgemeinen Gesetzen für eigene Inhalte auf dieser Website verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt.</p>
+
+	<h2>Haftung für Links</h2>
+
+	<p>Diese Website kann Links zu externen Websites Dritter enthalten. Auf deren Inhalte haben wir keinen Einfluss. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Eine permanente inhaltliche Kontrolle ist ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir betroffene Links unverzüglich entfernen.</p>
+
+
+	<h1>Datenschutzerklärung</h1>
+
+
+	<h2>Aufruf der Website und Hosting über GitHub Pages</h2>
+
+	<p>Diese Website wird extern gehostet. Daraus ergibt sich für uns der Vorteil, keine eigenen Server betreiben zu müssen. Unser Hoster erhebt in sog. Logfiles folgende personenbezogenen Daten, die Ihr Browser übermittelt:
+	IP-Adresse, die Adresse der vorher besuchten Website (Referer Anfrage-Header), Datum und Uhrzeit der Anfrage, Zeitzonendifferenz zur Greenwich Mean Time, Inhalt der Anforderung, HTTP Statuscode, übertragene Datenmenge, Website, von der die Anforderung kommt und Informationen zu Browser und Betriebssystem.
+	Das ist erforderlich, um unsere Website anzuzeigen und die Stabilität und Sicherheit zu gewährleisten. Dies entspricht unserem berechtigten Interesse im Sinne des Art. 6 Abs. 1 S. 1 lit. f DSGVO.</p>
+
+	<p>Es erfolgt kein Tracking und wir haben auf diese Daten keinen direkten Zugriff.
+
+	Wir setzen für die Zurverfügungstellung unserer Website folgenden Hoster ein:</p>
+
+	GitHub Inc.<br />
+	88 Colin P Kelly Jr St<br />
+	San Francisco, CA 94107<br />
+	United States</p>
+
+	<p>Dieser ist Empfänger Ihrer personenbezogenen Daten. Dies entspricht unserem berechtigten Interesse im Sinne des Art. 6 Abs. 1 S. 1 lit. f DSGVO, selbst keinen Server in unseren Räumlichkeiten vorhalten zu müssen. Serverstandort ist USA.</p>
+
+	<p>Weitere Informationen zu Widerspruchs- und Beseitigungsmöglichkeiten gegenüber GitHub
+	finden Sie unter: 
+	<a href="https://docs.github.com/de/site-policy/privacy-policies">
+	https://docs.github.com/de/site-policy/privacy-policies</a> </p>
+
+	<p>Sie haben das Recht der Verarbeitung zu widersprechen. Ob der Widerspruch erfolgreich ist, ist im Rahmen einer Interessenabwägung zu ermitteln. Die Daten werden gelöscht, sobald der Zweck der Verarbeitung entfällt. Die Verarbeitung der unter diesem Abschnitt angegebenen Daten ist weder gesetzlich noch vertraglich vorgeschrieben. Die Funktionsfähigkeit der Website ist ohne die Verarbeitung nicht
+	gewährleistet.</p>
+
+	<p>GitHub hat Compliance-Maßnahmen für internationale Datenübermittlungen umgesetzt. Diese gelten für alle weltweiten Aktivitäten, bei denen GitHub personenbezogene Daten von natürlichen Personen in der EU verarbeitet. Diese Maßnahmen basieren auf den EU-Standardvertragsklauseln (SCCs). Weitere Informationen finden Sie unter:<br /> 
+	<a href="https://github.com/customer-terms/github-data-protection-agreement?locale=de-de">
+	https://github.com/customer-terms/github-data-protection-agreement?locale=de-de</a> </p>
+
+	<h2>Rechtliche Hinweise</h2>
+
+	<p>Grundsätzlich ist ein Auftragsverarbeitungsvertrag mit dem Hoster abzuschließen. Das bayerische Landesamt für Datenschutzaufsicht hat für das Hosting rein statischer Websites eine Ausnahme gemacht. Für den Fall, dass die Webseite der Selbstdarstellung dient, z.B. von Vereinen oder Kleinunternehmen, keine personenbezogenen Daten an den Betreiber fließen und kein Tracking stattfindet, liegt keine Auftragsverarbeitung vor. Weiter heißt es: „Die Tatsache, dass auch beim
+	Hosting von statischen Webseiten zwangsläufig IP-Adressen, d.h. personenbezogene Daten, verarbeitet werden müssen, führt nicht zur Annahme einer Auftragsverarbeitung. Das wäre nicht sachgerecht. Die (kurzfristige) IP-Adressenspeicherung ist vielmehr noch der TK-Zugangsvermittlung des Website-Hosters nach dem TKG zuzurechnen und dient in erster Linie
+	Sicherheitszwecken des Hosters.“<br />
+	<a href="https://www.lda.bayern.de/media/veroeffentlichungen/FAQ_Hosting_keine_Auftragsverarbeitung.pdf">
+	https://www.lda.bayern.de/media/veroeffentlichungen/FAQ_Hosting_keine_Auftragsverarbeitung.pdf</a> </p>
+
+	Wir gehen davon aus, dass diese Ausnahme auf GitHub Pages anzuwenden ist.
+
+	<h2>Cookies und ähnliche Technologien</h2>
+
+	<p>Diese Website verwendet nach dem derzeit vorgesehenen Stand keine nicht erforderlichen Cookies und keine eigenen Analyse- oder Werbetracking-Dienste.</p>
+
+	<p>Technisch notwendige Speichermechanismen können eingesetzt werden, soweit sie für die Bereitstellung einer ausdrücklich gewünschten Funktion erforderlich sind. Soweit eine Einwilligung erforderlich ist, wird diese vor der entsprechenden Verarbeitung eingeholt.</p>
+
+	<h2>Externe Inhalte, Bibliotheken und Kartendienste</h2>
+
+	<p>Diese Website bindet externe Bibliotheken, Karten- oder Datendienste ein. Beim Abruf solcher Ressourcen kann Ihre IP-Adresse an den jeweiligen Anbieter übertragen werden.</p>
+
+	<p>Zu diesen Bibliotheken zählen MapLibre GL JS, Mapbox GL JS, Cesium JS sowie Erweiterungen dieser. Zur Einbindung werden Dienste verschiedener Anbieter verwendet, dazu gehören:</p>
+
+	UNPKG: <a href="https://www.unpkg.com">www.unpkg.com</a> <br />
+	Cesium: <a href="https://www.cesium.com">www.cesium.com</a> <br />
+	Mapbox: <a href="https://www.api.mapbox.com">www.api.mapbox.com</a> <br />
+
+
+	<h3>Sonstiges</h3>
+
+	Quelle: <a href="https://www.e-recht24.de">https://www.e-recht24.de</a> <br />
+	Stand: Dezember 2026
+	
+    </main>
+
+
+    <!-- Fußzeile -->
+
+    <footer id="footer">
+
+        <div class="footer-content">
+
+            <span class="copyright">
+                © 2026 Dominik Haas
+            </span>
+
+            <nav class="footer-links" aria-label="Rechtliche Informationen">
+
+                <a href="https://haas-do.github.io/zeitreise-edelsfeld/impressum/about.html">
+                    Über
+                </a>
+				
+				<a href="https://haas-do.github.io/zeitreise-edelsfeld/impressum/impressum.html">
+                    Impressum
+                </a>
+
+                <a href="https://haas-do.github.io/zeitreise-edelsfeld/">
+                    Startseite
+                </a>
+
+            </nav>
+
+        </div>
+
+    </footer>
+
+</div>
+
+</body>
+</html>

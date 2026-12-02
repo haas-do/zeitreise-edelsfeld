@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="icon" href="https://haas-do.github.io/zeitreise-edelsfeld/images/favicon.ico" type="image/x-icon">
 
     <meta name="description"
           content="Entdecken Sie die historische Entwicklung von Edelsfeld in interaktiven 2D- und 3D-Karten.">
@@ -94,7 +95,7 @@
         }
 
         .description {
-            max-width: 690px;
+            max-width: 1000px;
 
             margin: 16px 0 0;
 
@@ -162,16 +163,6 @@
             transform: scale(1.035);
         }
 
-        /* Begrenzung der Kartenbilder bei niedrigen Bildschirmen */
-
-        @media (min-width: 701px) and (max-height: 650px) {
-
-            .image-wrapper {
-                max-height: min(30vh, 190px);
-            }
-
-        }
-
         .image-overlay {
             position: absolute;
             inset: 0;
@@ -235,7 +226,13 @@
         /* Fußzeile */
 
         footer {
-            margin-top: auto;
+            position: sticky;
+			bottom: 0;
+			left:   0;
+			right:  0;
+	
+			margin-top: auto;
+			display: flex;
 
             background: var(--surface-footer);
 
@@ -510,6 +507,16 @@
             </a>
 
         </section>
+		
+		<a>
+		<p class="description">
+			<br />Geobasisdaten: Bayerische Vermessungsverwaltung - 
+			<a href="https://www.geodaten.bayern.de">
+			www.geodaten.bayern.de </a> (Daten verändert)
+		</p>
+		</a>
+		
+		
 
     </main>
 
@@ -521,16 +528,20 @@
         <div class="footer-content">
 
             <span class="copyright">
-                © 2026 Dominik Haas | Geobasisdaten: Bayerische Vermessungsverwaltung - <a href="https://www.geodaten.bayern.de">www.geodaten.bayern.de</a> (Daten verändert)
+                © 2026 Dominik Haas
             </span>
 
             <nav class="footer-links" aria-label="Rechtliche Informationen">
 
-                <a href="https://haas-do.github.io/zeitreise-edelsfeld/impressum.html">
+                <a href="https://haas-do.github.io/zeitreise-edelsfeld/impressum/about.html">
+                    Über
+                </a>
+				
+				<a href="https://haas-do.github.io/zeitreise-edelsfeld/impressum/impressum.html">
                     Impressum
                 </a>
 
-                <a href="https://haas-do.github.io/zeitreise-edelsfeld/datenschutz.html">
+                <a href="https://haas-do.github.io/zeitreise-edelsfeld/impressum/datenschutz.html">
                     Datenschutz
                 </a>
 
