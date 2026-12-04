@@ -71,10 +71,16 @@ const provider = new Cesium.UrlTemplateImageryProvider({
     // terrainProvider: 
     //   new Cesium.CesiumTerrainProvider({
     //     url: 'https://bvv3d21.bayernwolke.de/3d-data/latest/terrain/'}),
+    animation: false,
     baseLayerPicker: false,
-    animation : false,
-    timeline: false,
+    fullscreenButton: false,
     geocoder: false,
+    homeButton: false,
+    infoBox: false,
+    navigationHelpButton: false,
+    sceneModePicker: false,
+    selectionIndicator: false,
+    timeline: false
   });
 
 
@@ -130,6 +136,7 @@ const provider = new Cesium.UrlTemplateImageryProvider({
                 ["${klasse} === 'Laub- und Nadelholz'", "color('rgb(154,182,109)')"],
                 ["${klasse} === 'Wald'", "color('rgb(154,182,109)')"],
                 ["${klasse} === 'Grünland'", "color('rgb(244, 250, 229)')"],
+                ["${klasse} === 'Bundesstrasse'", "color('rgb(56, 56, 55)')"],
                 ["${klasse} === 'Strasse'", "color('rgb(56, 56, 55)')"],
                 ["${klasse} === 'Kreisstrasse'", "color('rgb(56, 56, 55)')"],
                 ["${klasse} === 'Wirtschaftsweg'", "color('rgb(56, 56, 55)')"],
