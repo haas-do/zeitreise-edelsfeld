@@ -73,7 +73,8 @@ const provider = new Cesium.UrlTemplateImageryProvider({
     //     url: 'https://bvv3d21.bayernwolke.de/3d-data/latest/terrain/'}),
     baseLayerPicker: false,
     animation : false,
-    timeline: false
+    timeline: false,
+    geocoder: false,
   });
 
 
@@ -100,6 +101,10 @@ const provider = new Cesium.UrlTemplateImageryProvider({
 
     new Cesium.Cesium3DTileset({
         url: "https://haas-do.github.io/zeitreise-edelsfeld/data/3dtiles-hintergrund/hintergrund/tileset.json"
+    }),
+
+    new Cesium.Cesium3DTileset({
+        url: "https://haas-do.github.io/zeitreise-edelsfeld/data/3dtiles-hintergrund/hintergrund2/tileset.json"
     })
   ];
 
@@ -131,7 +136,7 @@ const provider = new Cesium.UrlTemplateImageryProvider({
                 ["${klasse} === 'Hauptwirtschaftsweg'", "color('rgb(56, 56, 55)')"],
                 ["${klasse} === 'Rad- und Fußweg'", "color('rgb(56, 56, 55)')"],
                 ["${klasse} === 'Fußweg'", "color('rgb(56, 56, 55)')"],
-                ["${klasse} === 'hintergrund1'", "color('rgb(25, 253, 243)')"],
+                ["${klasse} === 'hintergrund'", "color('rgb(25, 253, 243)')"],
                 ["${klasse} === 'hintergrund2'", "color('rgba(240, 240, 240, 0.5')"]
             ]
         }
