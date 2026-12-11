@@ -80,8 +80,10 @@ const provider = new Cesium.UrlTemplateImageryProvider({
     navigationHelpButton: false,
     sceneModePicker: false,
     selectionIndicator: false,
-    timeline: false
+    timeline: false,
+    
   });
+
 
 
   const tilesets = [
@@ -107,12 +109,19 @@ const provider = new Cesium.UrlTemplateImageryProvider({
 
     new Cesium.Cesium3DTileset({
         url: "https://haas-do.github.io/zeitreise-edelsfeld/data/3dtiles-hintergrund/hintergrund/tileset.json"
-    }),
-
-    new Cesium.Cesium3DTileset({
-        url: "https://haas-do.github.io/zeitreise-edelsfeld/data/3dtiles-hintergrund/hintergrund2/tileset.json"
     })
+
+    // new Cesium.Cesium3DTileset({
+    //     url: "https://haas-do.github.io/zeitreise-edelsfeld/data/3dtiles-hintergrund/hintergrund2/tileset.json"
+    // })
   ];
+
+  tilesets.forEach(tileset => {
+
+    tileset.imageBasedLighting.imageBasedLightingFactor =
+        new Cesium.Cartesian2(12.0, 12.0);
+
+});
 
   // Gebäude Tileset  
   var cityStyle = new Cesium.Cesium3DTileStyle({
@@ -143,8 +152,8 @@ const provider = new Cesium.UrlTemplateImageryProvider({
                 ["${klasse} === 'Hauptwirtschaftsweg'", "color('rgb(56, 56, 55)')"],
                 ["${klasse} === 'Rad- und Fußweg'", "color('rgb(56, 56, 55)')"],
                 ["${klasse} === 'Fußweg'", "color('rgb(56, 56, 55)')"],
-                ["${klasse} === 'hintergrund'", "color('rgb(25, 253, 243)')"],
-                ["${klasse} === 'hintergrund2'", "color('rgba(240, 240, 240, 0.5')"]
+                ["${klasse} === 'hintergrund'", "color('rgb(25, 253, 243)')"]
+                //["${klasse} === 'hintergrund2'", "color('rgba(240, 240, 240, 0.5')"]
             ]
         }
     });
@@ -152,23 +161,17 @@ const provider = new Cesium.UrlTemplateImageryProvider({
 
     tilesets.forEach(tileset => {tileset.style = cityStyle;});
 
-    //tilesets.imageBasedLighting.imageBasedLightingFactor = new Cesium.Cartesian2(13.0, 13.0);
-
 
   viewer.camera.flyTo({
-    destination: Cesium.Cartesian3.fromDegrees(11.69573, 49.57710, 860), 
+    destination: Cesium.Cartesian3.fromDegrees(11.69594, 49.57394, 166),
     orientation: {
       heading: Cesium.Math.toRadians(0),//Zeigt nach Norden
-      pitch: Cesium.Math.toRadians(-90),//Neigung
+      pitch: Cesium.Math.toRadians(-28),//Neigung
       roll: 0
     },
     duration: 0
   });
 
-// Alle Tilesets zu Cesium hinzufügen
-tilesets.forEach(tileset => {
-    viewer.scene.primitives.add(tileset);
-});
 
 
 // ============================================================
@@ -178,6 +181,33 @@ tilesets.forEach(tileset => {
 // Hier werden alle geladenen Tiles aus allen Tilesets gespeichert
 const loadedTiles = [];
 
+
+// ============================================================
+// SICHTBARKEIT AKTUALISIEREN
+// ============================================================
+
+function updateVisibility() {
+
+    const currentUnix = currentDate.getTime();
+
+    loadedTiles.forEach(tile => {
+
+        const content = tile.content;
+
+        if (!Cesium.defined(content) || !content.featuresLength) {
+            return;
+        }
+
+        for (let i = 0; i < content.featuresLength; i++) {
+
+            const feature = content.getFeature(i);
+
+            feature.show =
+                currentUnix >= feature._e_epoche &&
+                currentUnix <= feature._u_epoche;
+        }
+    });
+}
 
 // ============================================================
 // TILE LOAD FÜR ALLE TILESETS
@@ -213,40 +243,14 @@ tilesets.forEach(tileset => {
     });
 });
 
-
-// ============================================================
-// SICHTBARKEIT AKTUALISIEREN
-// ============================================================
-
-function updateVisibility() {
-
-    const currentUnix = currentDate.getTime();
-
-    loadedTiles.forEach(tile => {
-
-        const content = tile.content;
-
-        if (!Cesium.defined(content) || !content.featuresLength) {
-            return;
-        }
-
-        for (let i = 0; i < content.featuresLength; i++) {
-
-            const feature = content.getFeature(i);
-
-            feature.show =
-                currentUnix >= feature._e_epoche &&
-                currentUnix <= feature._u_epoche;
-        }
+tilesets.forEach(tileset => {
+    tileset.allTilesLoaded.addEventListener(function() {
+        //console.log("Alle Tiles geladen:", tileset);
+        updateVisibility();
     });
-}
+});
 
-    const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
-    handler.setInputAction(function(click){
-        const feature = viewer.scene.pick(click.position);
-        console.log(feature);
-        if(Cesium.defined(feature)){
-            console.log(feature.getProperty);
-        }
-
-    }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+// Alle Tilesets zu Cesium hinzufügen
+tilesets.forEach(tileset => {
+    viewer.scene.primitives.add(tileset);
+});
