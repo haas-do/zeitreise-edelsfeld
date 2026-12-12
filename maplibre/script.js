@@ -118,11 +118,11 @@ function updateMap() {
   map.setFilter("zr_Symbol_SiedlungF_Kraftwerk", ["all",timefilter,["==",["get", "klasse"],"Kraftwerk"]]);
   map.setFilter("zr_Symbol_Historischer_Punkt", ["all",timefilter,[">=", ["zoom"], 14],["match",["get", "klasse"],["Gedenkstätte, Denkmal, Denkstein, Standbild","Bildstock, Wegekreuz, Gipfelkreuz","Grab","Grabhügel (Hügelgrab)"],true,false]]);
   map.setFilter("zr_POI_Naturdenkmal_Baum", ["all",timefilter,["==",["get", "klasse"],"Naturdenkmal"],["==", ["get", "art"], "Baum"]]);
+  map.setFilter("zr_Name_GewaesserF", ["all",timefilter,["==", ["get", "klasse"], "See"],["has", "name"]]);
   map.setFilter("zr_POI_z16", ["all",timefilter,["match",["get", "klasse"],["Spielplatz","Barriere_offen","Barriere_geschlossen","Wassertretstelle"],true,false]]);
   map.setFilter("zr_POI_z15", ["all",timefilter,["match",["get", "klasse"],["Kindergarten/Kinderhaus","Rettungstreffpunkt"],true,false]]);
   map.setFilter("zr_POI_z14", ["all",timefilter,["match",["get", "klasse"],["Schule","Feuerwehr","Rathaus","Bildstock"],true,false]]);
   map.setFilter("zr_POI_z12", ["all",timefilter,["match",["get", "klasse"],["Aussichtsturm","Schloss/Ruine","Kirche","Anleger"],true,false]]);
-  map.setFilter("zr_Name_GewaesserF", ["all",timefilter,["==", ["get", "klasse"], "See"],["has", "name"]]);
 
 }
 
@@ -2222,6 +2222,40 @@ const map = new maplibregl.Map({
         });
 
         map.addLayer({
+          "id": "zr_Name_GewaesserF",
+          "type": "symbol",
+          "source": "zr",
+          "source-layer": "Name_Punkt_3",
+          "minzoom": 16,
+          "layout": {
+            "text-field": ["get", "name"],
+            "text-font": ["Noto Sans Italic"],
+            "text-max-width": 5,
+            "text-size": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              9,
+              11,
+              20,
+              14
+            ],
+            "text-variable-anchor": [
+              "center",
+              "top",
+              "bottom"
+            ],
+            "text-padding": 0
+          },
+          "paint": {
+            "text-color": "rgb(63, 115, 230)",
+            "text-halo-blur": 0.5,
+            "text-halo-color": "#A5BEEB",
+            "text-halo-width": 1
+          }
+        });
+
+        map.addLayer({
             "id": "zr_POI_z16",
             "type": "symbol",
             "source": "zr",
@@ -2879,40 +2913,6 @@ const map = new maplibregl.Map({
                 "text-halo-width": 1,
                 "text-halo-blur": 1
             }
-        });
-
-        map.addLayer({
-          "id": "zr_Name_GewaesserF",
-          "type": "symbol",
-          "source": "zr",
-          "source-layer": "Name_Punkt_3",
-          "minzoom": 16,
-          "layout": {
-            "text-field": ["get", "name"],
-            "text-font": ["Noto Sans Italic"],
-            "text-max-width": 5,
-            "text-size": [
-              "interpolate",
-              ["linear"],
-              ["zoom"],
-              9,
-              11,
-              20,
-              14
-            ],
-            "text-variable-anchor": [
-              "center",
-              "top",
-              "bottom"
-            ],
-            "text-padding": 0
-          },
-          "paint": {
-            "text-color": "rgb(63, 115, 230)",
-            "text-halo-blur": 0.5,
-            "text-halo-color": "#A5BEEB",
-            "text-halo-width": 1
-          }
         });
 
         map.addLayer({
