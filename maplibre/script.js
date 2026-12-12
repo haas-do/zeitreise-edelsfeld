@@ -726,7 +726,7 @@ const map = new maplibregl.Map({
           "type": "symbol",
           "source": "zr",
           "source-layer": "Name_Punkt_3",
-          "minzoom": 9,
+          "minzoom": 16,
           "layout": {
             "text-field": ["get", "name"],
             "text-font": ["Noto Sans Italic"],
