@@ -104,6 +104,7 @@ function updateMap() {
   map.setFilter("zr_VersorgungsL_Freileitung", ["all",timefilter,["==",["get", "klasse"],"Freileitung"]]);
   map.setFilter("zr_Symbol_BauwerkP_Freileitungsmast", ["all",timefilter,["==",["get", "klasse"],"Freileitungsmast"]]);
   map.setFilter("zr_Name_GewaesserL", ["all",timefilter,["has", "name"]]);
+  map.setFilter("zr_Name_GewaesserF", ["all",timefilter,["==", ["get", "klasse"], "See"],["has", "name"]]);
   map.setFilter("zr_Name_Wege", ["all",timefilter,["any",["has", "name"],["has", "name_kurz"]],["match",["get", "klasse"],["Fahrwegspur","Fußweg","Hauptwirtschaftsweg","Pfad","Rad- und Fußweg","Radweg","Wirtschaftsweg"],true,false]]);   
   map.setFilter("zr_Nummer_Kreisstr", ["all",timefilter,["==",["get", "verkehrsbedeutung1"],"Nahverkehr"],["any",["has", "nummer"],["!", ["has", "bauwerk"]]]]);
   map.setFilter("zr_Nummer_Bundesstr", ["all",timefilter,["==",["get", "verkehrsbedeutung1"],"Fernverkehr"],["any",["has", "nummer"],["!", ["has", "bauwerk"]]]]);
@@ -718,6 +719,40 @@ const map = new maplibregl.Map({
                 ]
                 ]
             }
+        });
+
+        map.addLayer({
+          "id": "zr_Name_GewaesserF",
+          "type": "symbol",
+          "source": "zr",
+          "source-layer": "Name_Punkt_3",
+          "minzoom": 9,
+          "layout": {
+            "text-field": ["get", "name"],
+            "text-font": ["Noto Sans Italic"],
+            "text-max-width": 5,
+            "text-size": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              9,
+              11,
+              20,
+              14
+            ],
+            "text-variable-anchor": [
+              "center",
+              "top",
+              "bottom"
+            ],
+            "text-padding": 0
+          },
+          "paint": {
+            "text-color": "rgb(63, 115, 230)",
+            "text-halo-blur": 0.5,
+            "text-halo-color": "#A5BEEB",
+            "text-halo-width": 1
+          }
         });
 
         map.addLayer({
