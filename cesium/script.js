@@ -136,6 +136,7 @@ const provider = new Cesium.UrlTemplateImageryProvider({
                 ["${klasse} === 'Feuerwehr'", "color('rgb(193, 160, 161)')"],
                 ["${klasse} === 'Kinderkrippe, Kindergarten, Kindertagesstätte'", "color('rgb(193, 160, 161)')"],
                 ["${klasse} === 'Gebäude für Bildung und Forschung'", "color('rgb(193, 160, 161)')"],
+                ["${klasse} === 'Gebäude für öffentliche Zwecke'", "color('rgb(193, 160, 161)')"],
                 ["${klasse} === 'See'", "color('#A5BEEB')"],
                 ["${klasse} === 'Rückhaltebecken'", "color('#A5BEEB')"],
                 ["${klasse} === 'Siedlung'", "color('rgb(240, 230, 239)')"],
@@ -146,12 +147,14 @@ const provider = new Cesium.UrlTemplateImageryProvider({
                 ["${klasse} === 'Wald'", "color('rgb(154,182,109)')"],
                 ["${klasse} === 'Grünland'", "color('rgb(244, 250, 229)')"],
                 ["${klasse} === 'Bundesstrasse'", "color('rgb(56, 56, 55)')"],
+                ["${klasse} === 'Brücke'", "color('rgb(56, 56, 55)')"],
                 ["${klasse} === 'Strasse'", "color('rgb(56, 56, 55)')"],
                 ["${klasse} === 'Kreisstrasse'", "color('rgb(56, 56, 55)')"],
                 ["${klasse} === 'Wirtschaftsweg'", "color('rgb(56, 56, 55)')"],
                 ["${klasse} === 'Hauptwirtschaftsweg'", "color('rgb(56, 56, 55)')"],
                 ["${klasse} === 'Rad- und Fußweg'", "color('rgb(56, 56, 55)')"],
                 ["${klasse} === 'Fußweg'", "color('rgb(56, 56, 55)')"],
+                ["${klasse} === 'Radweg'", "color('rgb(56, 56, 55)')"],
                 ["${klasse} === 'hintergrund'", "color('rgb(25, 253, 243)')"]
                 //["${klasse} === 'hintergrund2'", "color('rgba(240, 240, 240, 0.5')"]
             ]
